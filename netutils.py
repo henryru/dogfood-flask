@@ -13,7 +13,7 @@ def run_ping():
 
 def run_traceroute():
     host = request.args.get("host", "127.0.0.1")
-    return subprocess.check_output("traceroute " + host, shell=True)
+    return subprocess.check_output(["traceroute", host])
 
 
 def run_dig():
