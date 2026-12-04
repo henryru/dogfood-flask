@@ -9,7 +9,7 @@ app = Flask(__name__)
 def ping():
     # Intentionally vulnerable: user-controlled host flows into a shell.
     host = request.args.get("host", "127.0.0.1")
-    out = subprocess.check_output("ping -c 1 " + host, shell=True)
+    out = subprocess.check_output(["ping", "-c", "1", host])
     return out
 
 
